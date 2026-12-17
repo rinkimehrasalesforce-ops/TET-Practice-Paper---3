@@ -1,0 +1,84 @@
+# the sarathi pipeline job: five tasks in a chain, parameters for catalog,
+# reference_date and delivery_number. the quality check stops the run when
+# unreadable and rejected events exceed 2% of the delivery's events, and every
+# run appends one row to the audit table (operational.run_audit)
+resources:
+  jobs:
+    sarathi_pipeline:
+      name: sarathi_pipeline
+      # one delivery at a time, runs never overlap
+      max_concurrent_runs: 1
+      email_notifications:
+        on_failure:
+          - rinkimehra068@gmail.com
+      parameters:
+        - name: catalog
+          default: sarathi
+        - name: reference_date
+          default: "2026-11-30 23:59:59"
+        - name: delivery_number
+          default: "3"
+      environments:
+        - environment_key: default
+          spec:
+            # serverless environment version 5: sets the Python runtime and its
+            # pre-installed libraries; no extra packages needed for this script
+            environment_version: "5"
+            dependencies: []
+      tasks:
+        # task 1: load the event delivery into the raw layer
+        - task_key: ingest_delivery
+          notebook_task:
+            notebook_path: /Workspace/Users/rinkimehra068@gmail.com/TET-Practice-Paper---3/01_task
+            source: WORKSPACE
+            base_parameters:
+              catalog: "{{job.parameters.catalog}}"
+              delivery_number: "{{job.parameters.delivery_number}}"
+          max_retries: 2
+          timeout_seconds: 1800
+        # task 2: rebuild the trusted layer from all loaded deliveries
+        - task_key: trusted_layer
+          depends_on:
+            - task_key: ingest_delivery
+          notebook_task:
+            notebook_path: /Workspace/Users/rinkimehra068@gmail.com/TET-Practice-Paper---3/02_task
+            source: WORKSPACE
+            base_parameters:
+              catalog: "{{job.parameters.catalog}}"
+          max_retries: 2
+          timeout_seconds: 1800
+        # task 3: the 2% quality gate; no retries, so a failed check can not
+        # write a second audit row
+        - task_key: quality_check
+          depends_on:
+            - task_key: trusted_layer
+          environment_key: default
+          spark_python_task:
+            python_file: ../src/quality_check.py
+            parameters:
+              - "{{job.parameters.catalog}}"
+              - "{{job.parameters.delivery_number}}"
+          timeout_seconds: 900
+        # task 4: driver history, runs only when the check passed
+        - task_key: driver_history
+          depends_on:
+            - task_key: quality_check
+          notebook_task:
+            notebook_path: /Workspace/Users/rinkimehra068@gmail.com/TET-Practice-Paper---3/03_task
+            source: WORKSPACE
+            base_parameters:
+              catalog: "{{job.parameters.catalog}}"
+          max_retries: 2
+          timeout_seconds: 1800
+        # task 5: the business model
+        - task_key: business_model
+          depends_on:
+            - task_key: driver_history
+          notebook_task:
+            notebook_path: /Workspace/Users/rinkimehra068@gmail.com/TET-Practice-Paper---3/04_task
+            source: WORKSPACE
+            base_parameters:
+              catalog: "{{job.parameters.catalog}}"
+              reference_date: "{{job.parameters.reference_date}}"
+          max_retries: 2
+          timeout_seconds: 1800

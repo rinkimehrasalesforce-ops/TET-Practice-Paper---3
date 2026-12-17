@@ -1,0 +1,12 @@
+# sarathi pipeline bundle: one job that runs ingestion, the trusted layer, a
+# quality gate, driver history and the business model as dependent tasks
+bundle:
+  name: sarathi_pipeline
+
+include:
+  - resources/*.yml
+
+targets:
+  default:
+    default: true
+    mode: development
