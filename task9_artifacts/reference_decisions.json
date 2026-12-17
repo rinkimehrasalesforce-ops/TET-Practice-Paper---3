@@ -1,0 +1,74 @@
+[
+  {
+    "claim_id": "DC01",
+    "shipment_id": "SL260489",
+    "expected_decision": "APPROVED",
+    "expected_credit_amount": 144.84
+  },
+  {
+    "claim_id": "DC02",
+    "shipment_id": "SL260490",
+    "expected_decision": "PENDING_APPROVAL",
+    "expected_credit_amount": 5676.3
+  },
+  {
+    "claim_id": "DC03",
+    "shipment_id": "SL260491",
+    "expected_decision": "APPROVED",
+    "expected_credit_amount": 292.5
+  },
+  {
+    "claim_id": "DC04",
+    "shipment_id": "SL260492",
+    "expected_decision": "NO_CREDIT",
+    "expected_credit_amount": 0.0
+  },
+  {
+    "claim_id": "DC05",
+    "shipment_id": "SL260493",
+    "expected_decision": "APPROVED",
+    "expected_credit_amount": 1800.0
+  },
+  {
+    "claim_id": "DC06",
+    "shipment_id": "SL260494",
+    "expected_decision": "APPROVED",
+    "expected_credit_amount": 324.0
+  },
+  {
+    "claim_id": "DC07",
+    "shipment_id": "SL260495",
+    "expected_decision": "REJECTED_LATE_CLAIM",
+    "expected_credit_amount": 0.0
+  },
+  {
+    "claim_id": "DC08",
+    "shipment_id": "SL260496",
+    "expected_decision": "NO_CREDIT",
+    "expected_credit_amount": 0.0
+  },
+  {
+    "claim_id": "DC09",
+    "shipment_id": "SL260497",
+    "expected_decision": "NO_CREDIT",
+    "expected_credit_amount": 0.0
+  },
+  {
+    "claim_id": "DC10",
+    "shipment_id": "SL260498",
+    "expected_decision": "APPROVED",
+    "expected_credit_amount": 462.0
+  },
+  {
+    "claim_id": "DC11",
+    "shipment_id": "SL260499",
+    "expected_decision": "NOT_ASSESSABLE",
+    "expected_credit_amount": 0.0
+  },
+  {
+    "claim_id": "DC12",
+    "shipment_id": "SL260500",
+    "expected_decision": "REFER_TO_DAMAGE_CLAIM",
+    "expected_credit_amount": 0.0
+  }
+]

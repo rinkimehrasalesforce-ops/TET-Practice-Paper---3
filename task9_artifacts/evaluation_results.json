@@ -1,0 +1,150 @@
+{
+  "decision_accuracy": 1.0,
+  "amount_accuracy": 1.0,
+  "rows": [
+    {
+      "claim_id": "DC01",
+      "shipment_id": "SL260489",
+      "actual_decision": "APPROVED",
+      "expected_decision": "APPROVED",
+      "decision_match": true,
+      "actual_credit_amount": 144.84,
+      "expected_credit_amount": 144.84,
+      "amount_match": true,
+      "reason": "Delay=14h, grace=2h, chargeable=12h, rate=1.0%/hr, cap=25.0%, freight=INR 1207.00 -> credit=INR 144.84 (within INR 5,000 auto-approval limit).",
+      "contract_clauses_relied_on": "CT-STD - Clause 3 (Credit Formula & Cap) & Approval Policy"
+    },
+    {
+      "claim_id": "DC02",
+      "shipment_id": "SL260490",
+      "actual_decision": "PENDING_APPROVAL",
+      "expected_decision": "PENDING_APPROVAL",
+      "decision_match": true,
+      "actual_credit_amount": 5676.3,
+      "expected_credit_amount": 5676.3,
+      "amount_match": true,
+      "reason": "Delay=18h, grace=1h, chargeable=17h, rate=3.0%/hr, cap=60.0%, freight=INR 11130.00 -> credit=INR 5676.30 (exceeds INR 5,000; requires human approval).",
+      "contract_clauses_relied_on": "CT-FRSH - Clause 3 (Credit Formula & Cap) & Approval Policy"
+    },
+    {
+      "claim_id": "DC03",
+      "shipment_id": "SL260491",
+      "actual_decision": "APPROVED",
+      "expected_decision": "APPROVED",
+      "decision_match": true,
+      "actual_credit_amount": 292.5,
+      "expected_credit_amount": 292.5,
+      "amount_match": true,
+      "reason": "Delay=86h, grace=2h, chargeable=84h, rate=1.25%/hr, cap=25.0%, freight=INR 1170.00 -> credit=INR 292.50 (within INR 5,000 auto-approval limit).",
+      "contract_clauses_relied_on": "CT-AARO - Clause 3 (Credit Formula & Cap) & Approval Policy"
+    },
+    {
+      "claim_id": "DC04",
+      "shipment_id": "SL260492",
+      "actual_decision": "NO_CREDIT",
+      "expected_decision": "NO_CREDIT",
+      "decision_match": true,
+      "actual_credit_amount": 0.0,
+      "expected_credit_amount": 0.0,
+      "amount_match": true,
+      "reason": "Failed attempt exception code(s) ['CONSIGNEE_UNAVAILABLE'] are excluded under contract CT-STD.",
+      "contract_clauses_relied_on": "CT-STD - Clause 4 (Excluded Reasons)"
+    },
+    {
+      "claim_id": "DC05",
+      "shipment_id": "SL260493",
+      "actual_decision": "APPROVED",
+      "expected_decision": "APPROVED",
+      "decision_match": true,
+      "actual_credit_amount": 1800.0,
+      "expected_credit_amount": 1800.0,
+      "amount_match": true,
+      "reason": "Delay=23h, grace=1h, chargeable=22h, rate=3.0%/hr, cap=60.0%, freight=INR 3000.00 -> credit=INR 1800.00 (within INR 5,000 auto-approval limit).",
+      "contract_clauses_relied_on": "CT-FRSH - Clause 3 (Credit Formula & Cap) & Approval Policy"
+    },
+    {
+      "claim_id": "DC06",
+      "shipment_id": "SL260494",
+      "actual_decision": "APPROVED",
+      "expected_decision": "APPROVED",
+      "decision_match": true,
+      "actual_credit_amount": 324.0,
+      "expected_credit_amount": 324.0,
+      "amount_match": true,
+      "reason": "Delay=28h, grace=0h, chargeable=28h, rate=2.0%/hr, cap=50.0%, freight=INR 648.00 -> credit=INR 324.00 (within INR 5,000 auto-approval limit).",
+      "contract_clauses_relied_on": "CT-NOVA - Clause 3 (Credit Formula & Cap) & Approval Policy"
+    },
+    {
+      "claim_id": "DC07",
+      "shipment_id": "SL260495",
+      "actual_decision": "REJECTED_LATE_CLAIM",
+      "expected_decision": "REJECTED_LATE_CLAIM",
+      "decision_match": true,
+      "actual_credit_amount": 0.0,
+      "expected_credit_amount": 0.0,
+      "amount_match": true,
+      "reason": "Claim received 8 calendar days after delivery date (2026-11-11), exceeding CT-URBN claim window of 5 days.",
+      "contract_clauses_relied_on": "CT-URBN - Clause 5 (Claim Window: 5 days)"
+    },
+    {
+      "claim_id": "DC08",
+      "shipment_id": "SL260496",
+      "actual_decision": "NO_CREDIT",
+      "expected_decision": "NO_CREDIT",
+      "decision_match": true,
+      "actual_credit_amount": 0.0,
+      "expected_credit_amount": 0.0,
+      "amount_match": true,
+      "reason": "Whole delay is -41h with 3h grace period -> 0 chargeable hours; no credit due.",
+      "contract_clauses_relied_on": "CT-LUMN - Clause 3 (Grace Period & Delay Credit)"
+    },
+    {
+      "claim_id": "DC09",
+      "shipment_id": "SL260497",
+      "actual_decision": "NO_CREDIT",
+      "expected_decision": "NO_CREDIT",
+      "decision_match": true,
+      "actual_credit_amount": 0.0,
+      "expected_credit_amount": 0.0,
+      "amount_match": true,
+      "reason": "Whole delay is 2h with 2h grace period -> 0 chargeable hours; no credit due.",
+      "contract_clauses_relied_on": "CT-STD - Clause 3 (Grace Period & Delay Credit)"
+    },
+    {
+      "claim_id": "DC10",
+      "shipment_id": "SL260498",
+      "actual_decision": "APPROVED",
+      "expected_decision": "APPROVED",
+      "decision_match": true,
+      "actual_credit_amount": 462.0,
+      "expected_credit_amount": 462.0,
+      "amount_match": true,
+      "reason": "Delay=39h, grace=2h, chargeable=37h, rate=1.5%/hr, cap=30.0%, freight=INR 1540.00 -> credit=INR 462.00 (within INR 5,000 auto-approval limit).",
+      "contract_clauses_relied_on": "CT-SHKT - Clause 3 (Credit Formula & Cap) & Approval Policy"
+    },
+    {
+      "claim_id": "DC11",
+      "shipment_id": "SL260499",
+      "actual_decision": "NOT_ASSESSABLE",
+      "expected_decision": "NOT_ASSESSABLE",
+      "decision_match": true,
+      "actual_credit_amount": 0.0,
+      "expected_credit_amount": 0.0,
+      "amount_match": true,
+      "reason": "Shipment is not delivered as at reference date 2026-11-30 23:59 IST (status=DEPARTED_HUB, delivered_ts=None).",
+      "contract_clauses_relied_on": "CT-STD - Delivery & Reference Date Eligibility"
+    },
+    {
+      "claim_id": "DC12",
+      "shipment_id": "SL260500",
+      "actual_decision": "REFER_TO_DAMAGE_CLAIM",
+      "expected_decision": "REFER_TO_DAMAGE_CLAIM",
+      "decision_match": true,
+      "actual_credit_amount": 0.0,
+      "expected_credit_amount": 0.0,
+      "amount_match": true,
+      "reason": "Claim pertains to damaged goods (cartons were crushed); routed away from late-delivery credit.",
+      "contract_clauses_relied_on": "CT-STD - Loss or Damage Clause"
+    }
+  ]
+}
